@@ -1036,16 +1036,165 @@ Antes de generar las interpretaciones, verifica que cada cifra mencionada aparez
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
+| Técnica(s) de prompting | Rol, contexto estructurado, few-shot (ejemplo del patrón de nombre `fig02_ph_share_by_comuna_bar.png`), formato de salida, restricciones y descomposición (una celda por figura) |
+| Objetivo del prompt | Obtener las celdas que guardan 6 figuras PNG en `reports/figures/` con nombres estandarizados y verifican que se crearon |
+| Evidencia del resultado | Celdas 24 a 31 de «Momento 6» en `notebooks/analytical_report.ipynb` y las 6 figuras de `reports/figures/`, commit `841028f` (`feat: export report figures`) |
 
 ```text
+Actúa como un analista de datos senior que está guiando a un aprendiz principiante en la elaboración de un informe analítico en Jupyter Notebook.
 
+Estoy finalizando el notebook notebooks/analytical_report.ipynb. Ya completé el análisis univariado y bivariado junto con sus visualizaciones, y ahora quiero agregar una sección al final del notebook para exportar las figuras más importantes a archivos PNG que luego utilizaré en el informe.
+
+Contexto del proyecto
+
+El notebook se ejecuta desde la carpeta:
+
+Plain Text
+notebooks/
+
+Por lo tanto, las figuras deben guardarse en:
+
+Plain Text
+../reports/figures/
+Objetivo
+
+Necesito crear las celdas necesarias para:
+
+Generar la carpeta de destino si aún no existe.
+Guardar las figuras con una nomenclatura estandarizada.
+Mantener exactamente las mismas visualizaciones que ya construí en el notebook.
+Verificar al final que todos los archivos fueron creados correctamente.
+Variables ya disponibles
+
+Estas variables ya fueron calculadas anteriormente en el notebook y deben reutilizarse tal como están, sin volver a calcularlas:
+
+df
+df_lotes
+prop_ph
+tabla_participacion
+prop_grande
+pct_visible
+df_caja
+Figuras que deben guardarse
+
+Genera una celda independiente para cada una de las siguientes figuras y guárdalas con estos nombres exactos:
+
+Archivo	Descripción
+fig01_avaluo_histogram_log.png	Histograma del avalúo total con eje X logarítmico (celda 9)
+fig02_ph_share_by_comuna_bar.png	Barras horizontales del porcentaje de viviendas en propiedad horizontal por comuna (celda 19)
+fig03_ph_participation_by_comuna_bar.png	Barras de la participación de cada comuna en el total de viviendas en propiedad horizontal (celda 20)
+fig04_large_ph_share_by_comuna_bar.png	Barras del porcentaje de viviendas en conjuntos o edificios grandes por comuna (celda 21)
+fig05_ph_share_comuna_estrato_heatmap.png	Mapa de calor comuna × estrato (celda 22)
+fig06_avaluo_by_estrato_ph_boxplot.png	Diagrama de cajas del avalúo por estrato y tipo de propiedad (celda 23)
+Convención de nombres
+
+Quiero seguir el siguiente patrón:
+
+Plain Text
+fig02_ph_share_by_comuna_bar.png
+ 
+
+Donde:
+
+figXX utiliza numeración de dos dígitos;
+la temática se escribe en inglés;
+todas las palabras van en minúsculas;
+se utilizan guiones bajos (_);
+el nombre termina indicando el tipo de gráfico.
+Lo que necesito
+Celda 1: configuración de exportación
+
+Genera una celda que:
+
+importe os;
+cree la carpeta ../reports/figures/ si no existe;
+defina una función:
+Python
+guardar_figura(fig, nombre)
+
+La función debe:
+
+construir automáticamente la ruta de destino;
+guardar la figura con fig.savefig();
+usar:
+dpi=150
+bbox_inches="tight"
+fondo blanco;
+imprimir la ruta donde se guardó el archivo.
+Celdas 2 a 7: exportación de figuras
+
+Genera una celda independiente para cada figura.
+
+En cada celda:
+
+vuelve a crear la visualización utilizando el mismo enfoque empleado anteriormente en el notebook;
+agrega título;
+agrega etiquetas de ejes;
+agrega unidades cuando corresponda;
+guarda la figura mediante guardar_figura();
+muestra la figura después de guardarla.
+
+No modifiques las celdas anteriores del notebook ni recalcules objetos que ya existen.
+
+Celda final: verificación
+
+Genera una última celda que:
+
+liste todos los archivos almacenados en ../reports/figures/;
+muestre el tamaño de cada archivo en KB;
+permita comprobar rápidamente que las seis figuras fueron creadas correctamente.
+Explicación requerida
+
+Después de cada celda incluye una explicación breve orientada a un aprendiz principiante indicando:
+
+qué hace la celda;
+por qué es necesaria;
+qué resultado debería observar después de ejecutarla.
+Restricciones
+
+Utiliza únicamente:
+
+pandas
+matplotlib
+seaborn
+os
+
+No utilices librerías adicionales.
+
+Utiliza únicamente funciones documentadas oficialmente.
+
+Evita bucles for cuando no aporten claridad o sean innecesarios.
+
+No modifiques ninguna de las celdas previas del notebook.
+
+No recalcules tablas o DataFrames que ya existen.
+
+No interpretes resultados estadísticos.
+
+El objetivo de esta sección es únicamente exportar y verificar las figuras generadas durante el análisis.
+
+Formato esperado
+
+Organiza la respuesta de la siguiente manera:
+
+Plain Text
+Markdown
+ 
+Celda de código
+ 
+Explicación
+ 
+Markdown
+ 
+Celda de código
+ 
+Explicación
+
+Y continúa con esa estructura hasta completar todas las celdas necesarias para la exportación y verificación de las seis figuras.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Ejecuté el notebook completo desde cero sin errores y la celda de verificación listó las 6 figuras, todas con más de 50 KB. Revisé las imágenes una por una. Ajuste: en la figura 6 la leyenda quedaba arriba a la izquierda y tapaba un punto extremo del estrato 2, así que se movió a abajo a la derecha, donde no cubre ningún dato. Los 4 tipos de gráfico guardados son histograma, barras, mapa de calor y diagrama de cajas (la guía pide mínimo 3).
 
 **Prompt 2:**
 
