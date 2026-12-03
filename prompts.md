@@ -402,16 +402,170 @@ Y continúa así hasta completar todas las celdas necesarias para la validación
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
+| Técnica(s) de prompting | Rol, contexto estructurado, delimitación por secciones, formato de salida, restricciones, descomposición (cuatro bloques de trabajo) y paso a paso (explicación después de cada celda) |
+| Objetivo del prompt | Obtener las celdas del análisis univariado: resumen estadístico de las variables cuantitativas, histogramas, frecuencias de las cualitativas y gráficos de barras |
+| Evidencia del resultado | Celdas 6 a 18 de «Momento 4» en `notebooks/analytical_report.ipynb`, commit `f11dba5` (`feat: add univariate analysis`) |
 
 ```text
+Actúa como un analista de datos senior que está guiando a un aprendiz principiante en la elaboración de un informe analítico en Jupyter Notebook.
 
+Estoy continuando el notebook notebooks/analytical_report.ipynb. Ya cargué el DataFrame df, validé que coincide con el diccionario de datos y confirmé que contiene 575.614 registros y 25 variables.
+
+Ahora necesito desarrollar la sección de análisis univariado (estudio de una variable a la vez).
+
+Contexto del dataset
+Variables cuantitativas relevantes
+por_des → variable continua (%).
+avaluo_total → variable continua (pesos colombianos).
+area_lote → variable continua (m²).
+area_construida → variable continua (m²).
+num_pisos → variable discreta.
+viviendas_ph_lote → variable discreta.
+Variables cualitativas relevantes
+comuna → cualitativa nominal.
+estrato → cualitativa ordinal (presenta 3 valores nulos).
+en_ph → booleana.
+en_ph_grande → booleana.
+Consideración metodológica importante
+
+Las variables:
+
+area_lote
+area_construida
+num_pisos
+viviendas_ph_lote
+
+son atributos del lote, no de cada vivienda individual. Como esos valores se repiten para todas las viviendas pertenecientes al mismo lote, su descripción estadística debe realizarse usando una sola observación por lote:
+
+Python
+df_lotes = df.drop_duplicates("cbml")
+Valores extremos
+
+La variable avaluo_total contiene valores atípicos importantes:
+
+Máximo: 53.278 millones de pesos.
+
+Por tanto, quiero que los gráficos utilicen una visualización adecuada para distribuciones muy sesgadas (por ejemplo, escala logarítmica cuando corresponda).
+
+Lo que necesito
+
+Genera las siguientes secciones del notebook en celdas separadas, listas para copiar y pegar.
+
+Antes de cada bloque de código incluye un encabezado de Markdown apropiado.
+
+1. Resumen estadístico de variables cuantitativas
+
+Construye una única tabla que incluya para cada variable:
+
+cantidad de observaciones
+media
+mediana
+desviación estándar
+mínimo
+primer cuartil (Q1)
+tercer cuartil (Q3)
+máximo
+rango
+
+Utiliza describe() complementado con métodos de pandas cuando sea necesario.
+
+Ten en cuenta que:
+
+por_des y avaluo_total deben analizarse usando df.
+area_lote, area_construida, num_pisos y viviendas_ph_lote deben analizarse usando df_lotes.
+2. Distribuciones de variables cuantitativas
+
+Genera una celda independiente para cada variable cuantitativa.
+
+Cada gráfico debe incluir:
+
+histograma
+título descriptivo
+nombre del eje X
+nombre del eje Y
+unidad correspondiente
+
+Cuando exista fuerte asimetría o valores extremos, utiliza una escala logarítmica adecuada y documenta la decisión mediante un comentario breve en el código.
+
+No interpretes todavía los resultados.
+
+3. Frecuencias de variables cualitativas
+
+Para cada variable cualitativa:
+
+frecuencia absoluta con value_counts()
+frecuencia relativa con value_counts(normalize=True)
+
+Presenta ambos resultados juntos en un DataFrame claramente etiquetado.
+
+Incluye los valores nulos cuando corresponda.
+
+4. Gráficos de variables cualitativas
+
+Genera una celda independiente para cada variable cualitativa.
+
+Utiliza gráficos de barras mostrando:
+
+categoría
+frecuencia
+
+Incluye:
+
+título descriptivo
+etiquetas de ejes
+tamaño de figura adecuado para buena legibilidad
+
+No interpretes los resultados todavía.
+
+Explicación requerida
+
+Después de cada celda agrega una explicación breve para un aprendiz principiante indicando:
+
+qué hace la celda;
+por qué se realiza ese análisis;
+por qué se usa df o df_lotes según corresponda;
+qué resultado se espera observar.
+Restricciones
+
+Utiliza únicamente:
+
+pandas
+matplotlib
+seaborn
+
+No utilices librerías adicionales.
+
+No utilices funciones inexistentes o experimentales.
+
+Evita bucles for cuando no aporten claridad.
+
+Usa únicamente funciones documentadas oficialmente en pandas, matplotlib y seaborn.
+
+No guardes figuras en archivos.
+
+No realices interpretaciones estadísticas todavía.
+
+El resultado debe estar organizado como material didáctico para un estudiante que está aprendiendo análisis exploratorio de datos en Jupyter Notebook.
+
+Formato esperado
+Plain Text
+Markdown
+ 
+Celda de código
+ 
+Explicación
+ 
+Markdown
+ 
+Celda de código
+ 
+Explicación
+
+Y continúa así hasta completar toda la sección de análisis univariado.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Ejecuté todas las celdas desde cero sin errores. Comprobé que las frecuencias de `comuna`, `estrato`, `en_ph` y `en_ph_grande` suman 575.614 viviendas y que las frecuencias relativas suman 1. También comprobé que `df_lotes` tiene 224.379 lotes y que `area_lote` tiene 42 nulos (por eso aparecen 224.337 observaciones). Ajustes que hubo que hacer sobre el primer resultado: (1) `area_construida` tiene 1.543 lotes con valor 0 y el logaritmo de 0 no existe, así que para ese histograma se excluyen esos lotes y el título lo avisa; (2) `num_pisos` y `viviendas_ph_lote` también tienen ceros (en `viviendas_ph_lote` son la mayoría), por lo que la escala logarítmica se aplicó al eje Y y no al X; (3) la tabla resumen salía en notación científica y se cambió a 2 decimales con separador de miles; (4) la frecuencia relativa de los 3 nulos de `estrato` se redondeaba a 0 y se subió a 6 decimales. Como pedía el prompt, todavía no se interpretó ningún resultado.
 
 **Prompt 2:**
 
