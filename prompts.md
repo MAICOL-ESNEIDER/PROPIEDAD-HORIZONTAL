@@ -273,16 +273,94 @@ La tabla final quede lista para incluirse directamente en un informe académico 
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
+| Técnica(s) de prompting | Rol, contexto estructurado, formato de salida, restricciones, paso a paso (explicación después de cada celda) |
+| Objetivo del prompt | Obtener las celdas que cargan el dataset procesado con ruta relativa y lo validan contra el diccionario de datos |
+| Evidencia del resultado | Celdas 1 a 5 de «Momento 3» en `notebooks/analytical_report.ipynb`, commit `83ddddb` (`feat: add data dictionary and load processed data`) |
 
 ```text
+Contexto
+Actúa como un instructor de Python especializado en ciencia de datos que está guiando a un aprendiz principiante.
+Estoy creando el notebook `notebooks/analytical_report.ipynb` y necesito escribir las primeras celdas para validar que el dataset procesado coincide con el diccionario de datos del proyecto.
+Un notebook de Jupyter ejecuta el código por celdas, por lo que quiero que me entregues la solución organizada exactamente de esa manera.
+Estructura del proyecto
 
+* Notebook: `notebooks/analytical_report.ipynb`
+* Dataset procesado: `data/processed/residential_properties.parquet`
+* Diccionario de datos: `data/processed/data_dictionary.csv`
+
+Las rutas son relativas al proyecto.
+Información del dataset
+
+* 575.614 filas
+* 25 columnas
+
+El archivo `data_dictionary.csv` contiene las columnas:
+
+* `variable`
+* `descripcion`
+* `tipo_pandas`
+* `tipo_variable_estadistica`
+* `unidad`
+
+Lo que necesito
+Entrégame el contenido de las primeras celdas del notebook, separadas claramente y listas para copiar y pegar.
+Las celdas deben:
+
+1. Importar `pandas`, `matplotlib` y `seaborn`.
+2. Cargar el archivo Parquet utilizando una ruta relativa que funcione correctamente al ejecutar el notebook desde la carpeta `notebooks/`.
+3. Mostrar:
+   * `shape`
+   * `dtypes`
+   * `info()`
+4. Cargar el diccionario de datos.
+5. Verificar mediante `assert` que:
+   * Las columnas del dataset son exactamente las mismas que aparecen en el diccionario.
+   * Los tipos de datos del dataset coinciden con los definidos en el diccionario.
+6. Mostrar un mensaje de éxito cuando todas las verificaciones pasen correctamente.
+
+Requisitos de explicación
+Después de cada celda, agrega una explicación sencilla para un aprendiz principiante indicando:
+
+* Qué hace la celda.
+* Por qué es importante.
+* Qué resultado debería esperarse al ejecutarla.
+* Qué problema ayudaría a detectar si algo estuviera mal.
+
+Restricciones
+
+* Usa únicamente `pandas`, `matplotlib` y `seaborn`.
+* No utilices librerías adicionales.
+* No utilices funciones inexistentes o experimentales; todo el código debe estar respaldado por la documentación oficial de pandas.
+* Evita bucles `for` innecesarios cuando exista una alternativa más simple con pandas.
+* Utiliza buenas prácticas de ciencia de datos y código legible.
+* Incluye comentarios breves en cada línea importante para facilitar el aprendizaje.
+* El resultado final debe parecer el material de una guía didáctica para alguien que está aprendiendo análisis de datos con Python y Jupyter Notebook.
+
+Formato de salida
+Organiza la respuesta de esta forma:
+Plain Text
+Celda 1
+[código]
+ 
+Explicación:
+...
+ 
+Celda 2
+[código]
+ 
+Explicación:
+...
+ 
+Celda 3
+[código]
+ 
+Explicación:
+...
+Y continúa así hasta completar todas las celdas necesarias para la validación inicial del dataset.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** ejecuté el notebook completo desde cero y las 5 celdas corren sin errores: `shape` es (575614, 25) y el diccionario tiene 25 filas. Comprobé que las funciones usadas existen en la documentación oficial de pandas (`read_parquet`, `read_csv`, `DataFrame.dtypes`, `DataFrame.info`, `Series.astype`, `Series.map`, `DataFrame.set_index`). Hice una prueba negativa: al cambiarle a propósito el tipo de `estrato` en el diccionario, el `assert` lo detecta. Ajustes: (1) según la versión de pandas, el texto aparece como `str`, `string` u `object`, así que la comparación de tipos los trata como el mismo tipo «texto»; sin eso el `assert` falla por una diferencia que no es un error. (2) Usé rutas relativas con `..` porque el notebook se ejecuta desde `notebooks/`. (3) Agregué `matplotlib` y `seaborn` a `requirements.txt`.
 
 **Prompt 2:**
 
