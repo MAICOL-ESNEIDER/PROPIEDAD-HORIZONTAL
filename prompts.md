@@ -92,42 +92,32 @@ Pega aquí el prompt completo, tal como lo escribiste.
 
 *Usa la IA para revisar la pregunta analítica de la EV02 y dividirla en 3 a 5 subpreguntas que se puedan responder con tu dataset.*
 
-> **Ejemplo de registro (bórralo y reemplázalo por el tuyo)**
->
-> | Campo | Registro |
-> |---|---|
-> | Herramienta y versión | Claude (Sonnet) |
-> | Técnica(s) de prompting | Rol, contexto estructurado, formato de salida, restricciones |
-> | Objetivo del prompt | Dividir la pregunta analítica en subpreguntas medibles con mis columnas |
-> | Evidencia del resultado | Sección 3 de `reports/analytical_report.md`, commit `a1b2c3d` |
->
-> ```text
-> Actúa como analista de datos senior. Mi proyecto analiza la deserción escolar en Colombia.
-> Pregunta analítica: ¿Qué factores se asocian con la tasa de deserción en educación media
-> por departamento entre 2018 y 2023?
-> Mi dataset tiene estas columnas: departamento (texto), anio (entero), tasa_desercion (decimal),
-> matricula_total (entero), zona (urbana/rural), cobertura_neta (decimal).
-> Propón entre 3 y 5 subpreguntas que se puedan responder SOLO con estas columnas.
-> Para cada una indica: las columnas que usa, la operación de Pandas sugerida y el tipo de gráfico.
-> Responde en una tabla.
-> ```
->
-> **Verificación y ajustes:** descarté una subpregunta sobre ingresos de los hogares porque esa columna no existe en mi dataset. Cambié el gráfico sugerido para la evolución anual de barras a líneas, según la tabla de la EV08.
-
 **Prompt 1:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
+| Técnica(s) de prompting | Rol, contexto estructurado, delimitadores, formato de salida, restricciones |
+| Objetivo del prompt | Dividir la pregunta analítica en subpreguntas medibles con las columnas de mi dataset procesado |
+| Evidencia del resultado | Subpreguntas de la sección «Contexto y pregunta analítica» del informe y del notebook `notebooks/analytical_report.ipynb` (commit por enlazar al crearlos) |
 
 ```text
+Actúa como analista de datos senior que asesora a un aprendiz de ciencia de datos.
 
+Mi proyecto analiza la propiedad horizontal en Medellín con datos catastrales de 2021. El tipo de análisis es descriptivo.
+Pregunta analítica: ¿En qué comunas de Medellín se concentran los predios habitacionales en propiedad horizontal y qué proporción representan frente al total de predios habitacionales de cada comuna?
+
+Mi dataset procesado tiene una fila por vivienda (575.614 filas) y estas columnas con su tipo:
+###
+cod_comuna (entero), comuna (texto), barrio (texto), cbml (texto, identifica el lote), estrato (entero, 1 a 6), por_des (decimal, porcentaje de copropiedad del predio), en_ph (booleano, la vivienda está en propiedad horizontal), viviendas_ph_lote (entero, viviendas en propiedad horizontal del lote), en_ph_grande (booleano, el lote tiene más de 20 viviendas en propiedad horizontal), area_lote (decimal, m²), area_construida (decimal, m²), num_pisos (entero), avaluo_total (decimal, pesos)
+###
+
+Propón entre 3 y 5 subpreguntas que se puedan responder SOLO con esas columnas.
+Para cada una indica: las columnas que usa, la operación de Pandas sugerida y el tipo de gráfico adecuado según el tipo de variable.
+Responde en una tabla de 4 columnas. No uses datos de otros años ni columnas que no estén en la lista.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** ejecuté cada operación sugerida sobre `residential_properties.parquet` y todas corren con las columnas indicadas. Contrasté los resultados con el README de la EV07 (Popular 39,0 % y Belén 12,9 % de la propiedad horizontal de la ciudad, avalúo mediano de 40,7 millones en vivienda sin propiedad horizontal frente a 58,0 millones en propiedad horizontal). Ajusté dos cosas: `estrato` tiene 3 valores nulos que hay que excluir en la subpregunta 4, y `avaluo_total` tiene valores extremos (máximo de 53.278 millones), así que el boxplot de la subpregunta 5 se hace con escala logarítmica. Los gráficos coinciden con la tabla de relación entre variables y gráficas de la EV08.
 
 **Prompt 2:**
 
