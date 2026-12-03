@@ -123,16 +123,36 @@ Responde en una tabla de 4 columnas. No uses datos de otros años ni columnas qu
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
+| Técnica(s) de prompting | Refinamiento iterativo, autoverificación o crítica, contexto estructurado, formato de salida, restricciones |
+| Objetivo del prompt | Corregir la tabla de subpreguntas con los resultados reales del análisis y dejar exactamente 5 subpreguntas defendibles |
+| Evidencia del resultado | Subpreguntas finales de la sección «Contexto y pregunta analítica» del informe y del notebook `notebooks/analytical_report.ipynb` (commit por enlazar al crearlos) |
 
 ```text
+Gracias por la tabla. Ahora necesito que la revises y la ajustes utilizando los datos reales que obtuve al ejecutar el análisis en mi notebook.
+Datos reales encontrados
 
+* La comuna Popular tiene la proporción más baja de propiedad horizontal (39,0 %).
+* La variable estrato presenta 3 valores nulos.
+* La variable avaluo_total tiene un valor máximo de 53.278 millones de pesos, muy superior a la mediana, lo que sugiere la presencia de valores extremos.
+   * Mediana sin propiedad horizontal: 40,7 millones de pesos.
+   * Mediana con propiedad horizontal: 58,0 millones de pesos.
+* Solo dispongo de información correspondiente al año 2021; no existen datos de múltiples años para realizar análisis temporales.
+
+Lo que necesito
+Revisa críticamente la tabla que propusiste y valida si cada subpregunta realmente puede responderse con estos datos. Si alguna no se sostiene, resulta débil metodológicamente o requiere ajustes debido a los valores nulos, la presencia de valores extremos o la falta de información histórica, modifícala o reemplázala.
+Entrégame la versión final con:
+
+* Exactamente 5 subpreguntas.
+* El mismo formato de 4 columnas que utilizaste originalmente.
+* Una columna adicional llamada "Qué decisión de Domux ayuda a tomar".
+* Subpreguntas realistas, defendibles académicamente y alineadas con los datos disponibles.
+* Una breve justificación cuando hayas tenido que corregir o reemplazar alguna subpregunta de la versión original.
+
+Antes de mostrar la tabla final, indícame qué cambios realizaste y por qué.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** antes de aceptar la tabla corregida comprobé con código dos cosas que la IA señaló. (1) Al separar el avalúo mediano por estrato, la vivienda sin propiedad horizontal vale más que la que sí está en propiedad horizontal en los estratos 2 a 6 (por ejemplo, estrato 5: 449,3 frente a 174,1 millones); la diferencia global (40,7 frente a 58,0 millones) aparece porque la propiedad horizontal se concentra en estratos altos. Por eso la subpregunta 5 se compara dentro de cada estrato. (2) En la combinación comuna por estrato, 17 de 96 celdas están vacías y 14 tienen menos de 30 viviendas, así que el mapa de calor debe ocultar las celdas con menos de 30. Además, el 9,5 % de las viviendas son atípicas según el rango intercuartílico: no se eliminan, se usan medianas y escala logarítmica.
 
 **Prompt 3:**
 
