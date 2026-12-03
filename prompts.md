@@ -1236,16 +1236,42 @@ Y continúa con esa estructura hasta completar todas las celdas necesarias para 
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
+| Técnica(s) de prompting | Rol, contexto estructurado con delimitadores (###), cadena de pensamiento («razona paso a paso: resultado, hallazgo, recomendación»), generación de alternativas (dos formas de priorizar comunas), restricciones, formato de salida y autoverificación |
+| Objetivo del prompt | Obtener la respuesta a la pregunta analítica, de 3 a 5 hallazgos con su cifra y figura, al menos 3 recomendaciones para Domux y las limitaciones y próximos pasos, usando solo los resultados reales del notebook |
+| Evidencia del resultado | Secciones «Respuesta y hallazgos», «Recomendaciones» y «Limitaciones y próximos pasos» de `reports/analytical_report.md` (commit por enlazar al crear el informe) |
 
 ```text
+Actúa como analista de datos senior que guía a un aprendiz principiante en la redacción de las conclusiones de un informe analítico.
 
+Mi proyecto analiza la propiedad horizontal en Medellín con datos catastrales de 2021 (análisis descriptivo). Su propósito es decidir en qué comunas enfocar primero Domux, un software de administración de propiedades horizontales que desarrollo como proyecto de grado y que sirve sobre todo para conjuntos y edificios con administración.
+
+Pregunta analítica: ¿En qué comunas de Medellín se concentran los predios habitacionales en propiedad horizontal y qué proporción representan frente al total de predios habitacionales de cada comuna?
+
+###
+Datos: Catastro de Medellín 2021, 575.614 viviendas de 16 comunas (224.379 lotes). Una vivienda se marca en propiedad horizontal (en_ph) si su porcentaje dentro del lote es menor que 100; "conjunto o edificio grande" (en_ph_grande) es una vivienda en un lote con más de 20 viviendas en propiedad horizontal.
+
+Resultados reales del notebook:
+1. En toda la ciudad, 432.859 viviendas (75,2 %) están en propiedad horizontal y 174.600 (30,3 %) están en conjuntos o edificios grandes. (fig02 y fig04)
+2. Porcentaje de viviendas en propiedad horizontal por comuna: El Poblado 97,1; Laureles 90,4; La América 88,4; La Candelaria 88,3; Belén 84,7; Castilla 79,7; Buenos Aires 77,7; Robledo 77,3; Guayabal 72,2; Aranjuez 69,7; Doce de Octubre 68,6; San Javier 67,5; Santa Cruz 56,7; Manrique 53,7; Villa Hermosa 52,3; Popular 39,0. Ocho comunas están por encima del promedio de la ciudad y ocho por debajo. (fig02)
+3. Participación de cada comuna en el total de viviendas en propiedad horizontal de la ciudad: Belén 12,9 %; El Poblado 11,2 %; Robledo 9,0 %; Laureles 8,6 %; Buenos Aires 7,8 %; La América 6,8 %; San Javier 5,9 %; La Candelaria 5,8 %; las demás entre 5,7 % y 2,2 % (Popular, la menor). Estas 8 comunas suman el 68,0 %. (fig03)
+4. Porcentaje de viviendas en conjuntos o edificios grandes por comuna: El Poblado 85,2; La Candelaria 57,3; Belén 46,2; Robledo 40,9; La América 39,0; Laureles 36,6; Buenos Aires 34,7; San Javier 24,0; Villa Hermosa 9,7; Guayabal 8,1; Doce de Octubre 7,4; Aranjuez 6,5; Castilla 6,1; Santa Cruz 2,7; Manrique 1,4; Popular 1,4. Siete comunas superan el promedio de la ciudad. (fig04)
+5. Por comuna y estrato (fig05): el porcentaje cambia mucho entre estratos dentro de la misma comuna (por ejemplo, El Poblado 33 % en estrato 2 y 98 % en estratos 5 y 6; Manrique 18 % en estrato 1 y 72 % en estrato 3). Se ocultaron 31 de las 96 combinaciones por tener menos de 30 viviendas o ninguna.
+6. Avalúo (fig06): la mediana sube con el estrato dentro y fuera de propiedad horizontal; en los estratos 2 a 6 la mediana es mayor fuera de propiedad horizontal; la mediana global es mayor en propiedad horizontal (58,0 frente a 40,7 millones de pesos).
+Limitaciones conocidas: solo existe el año 2021 (sin comparación en el tiempo); 3 viviendas sin estrato; avalúo con valores extremos (máximo de 53.278 millones de pesos); los datos de área y número de pisos son del lote y se repiten en cada vivienda; no hay datos de cuántas de esas propiedades tienen administración ni de cuántos clientes podría tener Domux.
+###
+
+Necesito, en este orden:
+1. Respuesta a la pregunta analítica en un solo párrafo de máximo 5 frases.
+2. Entre 3 y 5 hallazgos. Cada uno con: la afirmación, la cifra que la respalda y la figura donde se ve (fig02 a fig06).
+3. Al menos 3 recomendaciones para Domux. Cada una con: el hallazgo en que se apoya y qué decisión de Domux ayuda a tomar. Incluye dos formas distintas de priorizar comunas (por el porcentaje dentro de la comuna y por el peso en el total de la ciudad) y di en qué se diferencian sus resultados.
+4. Limitaciones y próximos pasos, usando las limitaciones conocidas y sugiriendo próximos pasos realistas para mi proyecto.
+Razona paso a paso: primero qué muestra cada resultado, luego qué hallazgo se puede afirmar y solo después qué recomendación se deriva.
+Restricciones: usa solo los números que te di; no uses datos externos, no afirmes causas ni predicciones; marca como supuesto cualquier cosa que no se pueda comprobar con estos datos; no inventes figuras ni cifras. Lenguaje sencillo, entrega todo en Markdown.
+Antes de entregar, revisa que cada cifra citada aparezca en los resultados y que cada recomendación tenga un hallazgo que la respalde.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Comprobé cada cifra del resultado contra las tablas de las celdas 19 a 22 y contra las figuras fig02 a fig06. Verifiqué por mi cuenta las sumas y posiciones que la IA calculó: las 8 comunas con más peso suman 68,0 %, las 4 primeras suman 41,7 %, y los lugares por porcentaje, por peso y por conjuntos grandes de El Poblado, Belén, Robledo y La Candelaria. Cada recomendación tiene un hallazgo que la respalda y lo que no se puede comprobar con los datos (por ejemplo, que los lotes de más de 20 viviendas tengan administración) aparece marcado como supuesto.
 
 **Prompt 2:**
 
