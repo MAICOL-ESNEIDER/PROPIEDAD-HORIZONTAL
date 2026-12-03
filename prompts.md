@@ -179,16 +179,59 @@ Antes de mostrar la tabla final, indícame qué cambios realizaste y por qué.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
+| Técnica(s) de prompting | Rol, contexto estructurado, delimitadores, few-shot (una fila de ejemplo), formato de salida, restricciones, autoverificación (lista de revisión final) |
+| Objetivo del prompt | Obtener el diccionario de datos de las 25 columnas con descripción, tipo en Pandas, tipo de variable estadística y unidad |
+| Evidencia del resultado | `data/processed/data_dictionary.csv` y la sección «Datos» del informe (commit por enlazar) |
 
 ```text
+Eres un analista de datos encargado de documentar datasets para un equipo de trabajo.
 
+Necesito que construyas el diccionario de datos de mi dataset de viviendas de Medellín correspondiente al Catastro 2021, que contiene 575.614 registros.
+
+Estas son las columnas del dataset junto con sus tipos de datos en Pandas:
+
+Columnas del dataset
+cod_comuna (int8), cod_barrio (int8), manzana (int16), lote (int16), cbml (str),
+matricula (str), por_des (float64), estrato (Int8), urbanizacion (string),
+uso_predial (int8), zona (category), comuna (string), barrio (string),
+avaluo_total (float64), tipo_territorio (str), es_vivienda (bool),
+en_ph (bool), viviendas_ph_lote (int64), en_ph_grande (bool),
+area_lote (float64), area_construida (float64), num_pisos (int16),
+zona_geo (string), pisos_incoherentes (bool), num_pisos_valido (float64)
+
+Formato requerido
+
+Debes generar una tabla con una fila por cada variable y las siguientes columnas:
+
+| variable | descripción | tipo en Pandas | tipo de variable estadística | unidad |
+
+Ejemplo:
+
+variable	descripción	tipo en Pandas	tipo de variable estadística	unidad
+estrato	Estrato socioeconómico del predio, de 1 a 6	Int8	cualitativa ordinal	nivel (1 a 6)
+Reglas importantes
+Completa el diccionario para todas las columnas de la lista, sin omitir ninguna.
+Utiliza exclusivamente una de estas categorías para el campo tipo de variable estadística:
+cualitativa nominal
+cualitativa ordinal
+cuantitativa discreta
+cuantitativa continua
+Si el significado, interpretación o unidad de una variable no puede determinarse con suficiente certeza a partir del nombre de la columna, escribe "por confirmar" en la descripción y/o unidad según corresponda.
+No inventes definiciones ni supongas significados que no estén razonablemente sustentados por el nombre de la variable.
+Mantén descripciones breves, precisas y orientadas a documentación técnica.
+Verificación final
+
+Antes de entregar la tabla, revisa que:
+
+Estén documentadas las 25 columnas.
+Ninguna variable tenga un tipo estadístico fuera de las cuatro categorías permitidas.
+Las variables booleanas estén clasificadas correctamente.
+Los campos con significado incierto estén marcados como "por confirmar" en lugar de recibir una explicación inventada.
+La tabla final quede lista para incluirse directamente en un informe académico o técnico.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** comprobé con código que las 25 columnas del diccionario son exactamente las del archivo `residential_properties.parquet`, en el mismo orden, y que el tipo en Pandas coincide con el real. Contrasté las descripciones con los diccionarios oficiales de MEData (`data/raw/Informacion_Predios.json` e `Informacion_Lotes.json`). Ajustes: (1) `zona` es el indicador urbano o rural (valores U y R), no la «zona homogénea física» de la tabla de Lotes. (2) `uso_predial`, `es_vivienda` y `tipo_territorio` tienen un solo valor en este dataset (1, verdadero y «comuna»), así que no sirven para comparar. (3) La fuente no dice las unidades de `area_lote`, `area_construida` ni `avaluo_total`; las dejé como m² y pesos «por confirmar». (4) `area_construida`, `num_pisos` y `zona_geo` son datos del lote que se repiten en cada vivienda, por lo que no se pueden sumar entre viviendas. (5) `urbanizacion` está vacía en el 71,9 % de los registros. (6) Las 5 columnas booleanas quedaron como cualitativa nominal y `num_pisos_valido` como discreta, aunque sea decimal por los nulos.
 
 **Prompt 2:**
 
