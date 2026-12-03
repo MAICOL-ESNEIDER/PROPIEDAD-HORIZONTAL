@@ -695,16 +695,148 @@ Lo que yo veo en los gráficos:
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
+| Técnica(s) de prompting | Rol, contexto estructurado (tabla de variables), descomposición (cinco comparaciones independientes), formato de salida, restricciones y paso a paso (explicación después de cada celda) |
+| Objetivo del prompt | Obtener las celdas del análisis bivariado y por segmentos: proporción de propiedad horizontal por comuna, participación en el total, conjuntos grandes, mapa de calor comuna por estrato y diagrama de cajas del avalúo |
+| Evidencia del resultado | Celdas 19 a 23 de «Momento 5» en `notebooks/analytical_report.ipynb`, commit `53c02c1` (`feat: add bivariate and segment analysis`) |
 
 ```text
+Actúa como un analista de datos senior que está guiando a un aprendiz principiante en la construcción de un informe analítico en Jupyter Notebook.
 
+Estoy continuando el notebook notebooks/analytical_report.ipynb. Ya finalicé el análisis univariado y ahora quiero desarrollar la sección de análisis bivariado y análisis por segmentos, es decir, comparaciones entre dos variables para entender cómo se relacionan entre sí.
+
+Contexto del proyecto
+
+Dispongo de los siguientes DataFrames:
+
+df: 575.614 viviendas (una fila por vivienda).
+df_lotes: obtenido mediante df.drop_duplicates("cbml"), con 224.379 lotes únicos.
+Variables que se utilizarán
+Variable	Tipo	Descripción
+comuna	Cualitativa nominal	16 comunas de Medellín
+estrato	Cualitativa ordinal	Valores de 1 a 6, con 3 registros nulos
+en_ph	Booleana	Indica si la vivienda está en propiedad horizontal
+en_ph_grande	Booleana	Indica si la vivienda pertenece a un lote con más de 20 viviendas en propiedad horizontal
+avaluo_total	Cuantitativa continua	Avalúo en pesos colombianos; presenta fuerte asimetría y valores extremos
+Consideraciones metodológicas
+avaluo_total presenta una distribución muy sesgada hacia valores altos.
+El valor máximo observado es de 53.278 millones de pesos.
+Por esta razón, cuando corresponda, los gráficos deben utilizar escala logarítmica.
+Al cruzar comuna y estrato existen combinaciones con muy pocas observaciones:
+17 combinaciones sin registros.
+14 combinaciones con menos de 30 viviendas.
+Estas celdas deben tratarse cuidadosamente para evitar interpretaciones engañosas.
+Lo que necesito
+
+Quiero que generes el código para las siguientes cinco comparaciones, cada una en una sección independiente del notebook.
+
+Antes de cada bloque incluye un encabezado Markdown adecuado y, después del código, una explicación dirigida a un aprendiz principiante.
+
+1. Proporción de viviendas en propiedad horizontal por comuna
+
+Calcular para cada comuna:
+
+porcentaje de viviendas con en_ph = True;
+ordenar los resultados de mayor a menor.
+
+Entregar:
+
+tabla de resultados;
+gráfico de barras horizontales.
+2. Participación de cada comuna en el total de viviendas en propiedad horizontal de Medellín
+
+Calcular para cada comuna:
+
+número de viviendas en propiedad horizontal;
+porcentaje que representan sobre el total de viviendas en propiedad horizontal de la ciudad.
+
+Entregar:
+
+tabla de resultados;
+gráfico de barras.
+3. Proporción de viviendas en conjuntos o edificios grandes por comuna
+
+Calcular para cada comuna:
+
+porcentaje de viviendas con en_ph_grande = True.
+
+Entregar:
+
+tabla de resultados;
+gráfico de barras.
+4. Propiedad horizontal por comuna y estrato
+
+Construir un mapa de calor utilizando Seaborn que muestre:
+
+filas: comunas;
+columnas: estratos;
+valor de cada celda: porcentaje de viviendas en propiedad horizontal.
+
+Requisitos adicionales:
+
+excluir los registros sin estrato;
+ocultar las celdas con menos de 30 viviendas;
+indicar claramente en el título o mediante un comentario que dichas celdas fueron ocultadas por bajo tamaño de muestra.
+5. Avalúo total por estrato y tipo de propiedad
+
+Construir un diagrama de cajas (boxplot) para comparar:
+
+avaluo_total;
+estrato;
+en_ph.
+
+Requisitos:
+
+eje Y en escala logarítmica;
+etiquetas claras;
+leyenda legible.
+Formato esperado para cada sección
+
+Para cada una de las cinco comparaciones entrega:
+
+Encabezado Markdown
+Celda de código
+
+El código debe incluir comentarios breves en las líneas más importantes para facilitar el aprendizaje.
+
+Explicación
+
+Después del bloque de código explica:
+
+qué hace el análisis;
+por qué es útil;
+qué variables está comparando;
+qué resultado debería esperar ver un aprendiz al ejecutarlo.
+Restricciones
+
+Utiliza únicamente:
+
+pandas
+matplotlib
+seaborn
+
+No utilices librerías adicionales.
+
+No utilices funciones inexistentes o experimentales.
+
+Evita bucles for cuando no sean necesarios.
+
+Utiliza únicamente funciones documentadas oficialmente.
+
+Incluye títulos descriptivos en todos los gráficos.
+
+Etiqueta correctamente los ejes y sus unidades cuando corresponda.
+
+Usa tamaños de figura adecuados para garantizar la legibilidad.
+
+No guardes figuras en archivos.
+
+No realices interpretaciones estadísticas todavía.
+
+El objetivo en esta etapa es únicamente generar y visualizar los resultados para su posterior análisis.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Ejecuté todo el notebook desde cero sin errores. Contrasté los resultados con los de la EV07: Popular 39,0 % (la más baja), El Poblado 97,1 % (la más alta) y Belén 12,9 % del total de viviendas en propiedad horizontal de la ciudad coinciden. En el mapa de calor se ocultan 31 celdas (17 vacías y 14 con menos de 30 viviendas), igual que el dato de calidad del prompt. Ajustes: en el mapa de calor las celdas ocultas quedan en blanco y el título lo avisa; para crear las etiquetas de la leyenda del diagrama de cajas se usó una columna auxiliar con «En propiedad horizontal» y «Fuera de propiedad horizontal». Todavía no se interpretó ningún resultado, como se pidió.
 
 **Prompt 2:**
 
