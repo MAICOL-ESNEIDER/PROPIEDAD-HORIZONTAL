@@ -842,16 +842,174 @@ El objetivo en esta etapa es únicamente generar y visualizar los resultados par
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
+| Técnica(s) de prompting | Rol, contexto estructurado con datos reales, restricciones, formato de salida, cadena de pensamiento (explicar por qué la mediana global se invierte) y autoverificación («verifica que cada cifra aparezca exactamente…») |
+| Objetivo del prompt | Obtener la interpretación en Markdown de las cinco comparaciones bivariadas, sin responder todavía la pregunta analítica |
+| Evidencia del resultado | 5 celdas «Interpretación — Comparación …» en `notebooks/analytical_report.ipynb` (después de las celdas 19 a 23), commit `a7db0bd` (`docs: add bivariate interpretation`) |
 
 ```text
+Actúa como un analista de datos senior que está guiando a un aprendiz de ciencia de datos en la redacción de un informe analítico.
 
+Estoy trabajando en el notebook notebooks/analytical_report.ipynb y ya ejecuté todas las celdas correspondientes al análisis bivariado. Ahora necesito redactar las celdas de Markdown donde se interpretan los resultados obtenidos.
+
+Mi objetivo es escribir interpretaciones claras, correctas y fáciles de entender para alguien que está aprendiendo análisis de datos, sin adelantar conclusiones finales ni responder todavía la pregunta principal de investigación.
+
+Resultados obtenidos
+1. Proporción de viviendas en propiedad horizontal por comuna
+
+Porcentaje de viviendas en propiedad horizontal (de mayor a menor):
+
+El Poblado: 97,1 %
+Laureles: 90,4 %
+La América: 88,4 %
+La Candelaria: 88,3 %
+Belén: 84,7 %
+Castilla: 79,7 %
+Buenos Aires: 77,7 %
+Robledo: 77,3 %
+Guayabal: 72,2 %
+Aranjuez: 69,7 %
+Doce de Octubre: 68,6 %
+San Javier: 67,5 %
+Santa Cruz: 56,7 %
+Manrique: 53,7 %
+Villa Hermosa: 52,3 %
+Popular: 39,0 %
+
+Promedio de toda la ciudad: 75,2 %.
+
+2. Participación de cada comuna en el total de viviendas en propiedad horizontal de Medellín
+
+Total de viviendas en propiedad horizontal: 432.859.
+
+Belén: 55.701 (12,9 %)
+El Poblado: 48.402 (11,2 %)
+Robledo: 39.003 (9,0 %)
+Laureles: 37.389 (8,6 %)
+Buenos Aires: 33.565 (7,8 %)
+La América: 29.418 (6,8 %)
+San Javier: 25.753 (5,9 %)
+La Candelaria: 25.103 (5,8 %)
+Doce de Octubre: 24.628 (5,7 %)
+Castilla: 23.325 (5,4 %)
+Aranjuez: 21.867 (5,1 %)
+Manrique: 17.776 (4,1 %)
+Villa Hermosa: 17.648 (4,1 %)
+Guayabal: 12.257 (2,8 %)
+Santa Cruz: 11.389 (2,6 %)
+Popular: 9.635 (2,2 %)
+3. Viviendas en conjuntos o edificios grandes por comuna
+
+Porcentaje de viviendas ubicadas en lotes con más de 20 viviendas en propiedad horizontal:
+
+El Poblado: 85,2 %
+La Candelaria: 57,3 %
+Belén: 46,2 %
+Robledo: 40,9 %
+La América: 39,0 %
+Laureles: 36,6 %
+Buenos Aires: 34,7 %
+San Javier: 24,0 %
+Villa Hermosa: 9,7 %
+Guayabal: 8,1 %
+Doce de Octubre: 7,4 %
+Aranjuez: 6,5 %
+Castilla: 6,1 %
+Santa Cruz: 2,7 %
+Manrique: 1,4 %
+Popular: 1,4 %
+
+Promedio de toda la ciudad: 30,3 %.
+
+4. Mapa de calor comuna × estrato
+
+La visualización muestra el porcentaje de viviendas en propiedad horizontal para cada combinación de comuna y estrato.
+
+Durante la preparación de los datos:
+
+Se excluyeron 3 viviendas sin estrato.
+Se ocultaron 31 de las 96 combinaciones posibles:
+17 combinaciones sin observaciones.
+14 combinaciones con menos de 30 viviendas.
+
+Algunos ejemplos visibles en el mapa son:
+
+El Poblado:
+Estrato 2 = 33 %
+Estrato 4 = 87 %
+Estrato 5 = 98 %
+Estrato 6 = 98 %
+Manrique:
+Estrato 1 = 18 %
+Estrato 3 = 72 %
+Popular:
+Estrato 1 = 27 %
+Estrato 2 = 47 %
+Villa Hermosa:
+Estrato 1 = 24 %
+Estrato 4 = 88 %
+Belén:
+Estrato 6 = 100 %
+Laureles:
+Estrato 3 = 70 %
+5. Avalúo total por estrato y tipo de propiedad
+
+Resultados observados en el diagrama de cajas (escala logarítmica):
+
+La mediana del avalúo aumenta a medida que aumenta el estrato.
+Este patrón se observa tanto dentro como fuera de la propiedad horizontal.
+Entre los estratos 2 y 6, la mediana del avalúo fuera de propiedad horizontal es mayor que la mediana dentro de propiedad horizontal.
+En el estrato 1, ambas medianas son similares.
+
+Medianas globales:
+
+Viviendas fuera de propiedad horizontal: 40,7 millones de pesos.
+Viviendas en propiedad horizontal: 58,0 millones de pesos.
+Lo que necesito
+
+Redacta una interpretación para cada una de las cinco comparaciones anteriores.
+
+Cada interpretación debe:
+
+Estar escrita en lenguaje sencillo y pedagógico para un aprendiz principiante.
+Tener un máximo de 3 frases.
+Describir únicamente lo que muestran los resultados.
+Basarse exclusivamente en los datos proporcionados.
+Evitar afirmaciones causales o explicaciones que no se puedan demostrar con estos resultados.
+Indicar explícitamente cuando algo no pueda concluirse a partir de los datos disponibles.
+Requisito especial para la comparación 5
+
+Además de describir los resultados, explica por qué puede suceder que:
+
+la mediana global sea mayor en las viviendas en propiedad horizontal (58,0 millones),
+mientras que dentro de los estratos 2 a 6 la mediana sea mayor en las viviendas fuera de propiedad horizontal.
+
+La explicación debe construirse únicamente con la información suministrada y sin introducir causas externas o supuestos adicionales.
+
+Formato de salida
+
+Entrega la respuesta como cinco celdas de Markdown independientes:
+
+Markdown
+# Comparación 1
+Interpretación...
+ 
+# Comparación 2
+Interpretación...
+ 
+# Comparación 3
+Interpretación...
+ 
+# Comparación 4
+Interpretación...
+ 
+# Comparación 5
+Interpretación...
+
+Antes de generar las interpretaciones, verifica que cada cifra mencionada aparezca exactamente en los resultados proporcionados y que no se incorporen datos externos ni conclusiones no respaldadas por la evidencia disponible.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Comparé cada cifra de las interpretaciones con las tablas de las celdas 19 a 22 y todas coinciden (8 comunas por encima y 8 por debajo del promedio de 75,2 % en la comparación 1; 7 por encima y 9 por debajo del 30,3 % en la comparación 3). Comprobé con el DataFrame los datos de la comparación 5: las medianas por estrato y tipo de propiedad coinciden con lo descrito (estratos 2 a 6 más altas fuera de propiedad horizontal; estrato 1 similares, 15,7 frente a 16,9 millones). La explicación de la comparación 5 (la mediana global mezcla estratos y la propiedad horizontal pesa más en los estratos altos) también se confirma con los datos: el porcentaje de viviendas en propiedad horizontal sube de 36,4 % en el estrato 1 a 98,3 % en el estrato 6. En las celdas se presenta solo como explicación posible, porque la comparación no prueba la causa.
 
 **Prompt 3:**
 
