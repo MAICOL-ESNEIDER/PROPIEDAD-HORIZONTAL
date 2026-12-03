@@ -97,24 +97,50 @@ Pega aquí el prompt completo, tal como lo escribiste.
 | Campo | Registro |
 |---|---|
 | Herramienta y versión | Claude (Claude Sonnet 5.5) |
-| Técnica(s) de prompting | Rol, contexto estructurado, delimitadores, formato de salida, restricciones |
+| Técnica(s) de prompting | Rol, contexto estructurado, restricciones, formato de salida (tabla de 4 columnas) y autoverificación («antes de entregar la tabla, revisa que…») |
 | Objetivo del prompt | Dividir la pregunta analítica en subpreguntas medibles con las columnas de mi dataset procesado |
 | Evidencia del resultado | Subpreguntas de la sección «Contexto y pregunta analítica» del informe y del notebook `notebooks/analytical_report.ipynb` (commit por enlazar al crearlos) |
 
 ```text
-Actúa como analista de datos senior que asesora a un aprendiz de ciencia de datos.
+Actúa como un analista de datos senior que está guiando a un aprendiz de ciencia de datos.
+Estoy desarrollando un proyecto de análisis descriptivo sobre la propiedad horizontal en Medellín utilizando datos catastrales de 2021.
+Mi pregunta principal de investigación es:
+¿En qué comunas de Medellín se concentran los predios habitacionales en propiedad horizontal y qué proporción representan frente al total de predios habitacionales de cada comuna?
+Dispongo de un dataset procesado con 575.614 registros, donde cada fila representa una vivienda. Las únicas columnas disponibles para este análisis son:
 
-Mi proyecto analiza la propiedad horizontal en Medellín con datos catastrales de 2021. El tipo de análisis es descriptivo.
-Pregunta analítica: ¿En qué comunas de Medellín se concentran los predios habitacionales en propiedad horizontal y qué proporción representan frente al total de predios habitacionales de cada comuna?
+* `cod_comuna`
+* `comuna`
+* `barrio`
+* `cbml` (identificador del lote)
+* `estrato`
+* `por_des`
+* `en_ph`
+* `viviendas_ph_lote`
+* `en_ph_grande`
+* `area_lote`
+* `area_construida`
+* `num_pisos`
+* `avaluo_total`
 
-Mi dataset procesado tiene una fila por vivienda (575.614 filas) y estas columnas con su tipo:
-###
-cod_comuna (entero), comuna (texto), barrio (texto), cbml (texto, identifica el lote), estrato (entero, 1 a 6), por_des (decimal, porcentaje de copropiedad del predio), en_ph (booleano, la vivienda está en propiedad horizontal), viviendas_ph_lote (entero, viviendas en propiedad horizontal del lote), en_ph_grande (booleano, el lote tiene más de 20 viviendas en propiedad horizontal), area_lote (decimal, m²), area_construida (decimal, m²), num_pisos (entero), avaluo_total (decimal, pesos)
-###
+Necesito que propongas entre 3 y 5 subpreguntas analíticas que complementen y ayuden a responder la pregunta principal.
+Las subpreguntas deben:
 
-Propón entre 3 y 5 subpreguntas que se puedan responder SOLO con esas columnas.
-Para cada una indica: las columnas que usa, la operación de Pandas sugerida y el tipo de gráfico adecuado según el tipo de variable.
-Responde en una tabla de 4 columnas. No uses datos de otros años ni columnas que no estén en la lista.
+* Poder responderse únicamente con las columnas disponibles.
+* Ser coherentes con un análisis descriptivo.
+* Aportar información relevante sobre la distribución y características de la propiedad horizontal en Medellín.
+* No utilizar información de otros años ni variables que no aparecen en la lista.
+* No proponer análisis causales, predictivos o inferenciales.
+
+Para cada subpregunta, indica:
+
+1. La subpregunta.
+2. Las columnas necesarias para responderla.
+3. La operación de Pandas más adecuada (por ejemplo: `groupby()`, `value_counts()`, `agg()`, tablas de frecuencia o cálculo de proporciones).
+4. El tipo de gráfico más apropiado según las variables involucradas.
+
+Entrega la respuesta en una tabla con las siguientes columnas:
+| Subpregunta | Columnas utilizadas | Operación de Pandas sugerida | Gráfico recomendado |
+Antes de entregar la tabla, revisa que cada subpregunta contribuya de forma directa o complementaria a responder la pregunta principal sobre la concentración de la propiedad horizontal por comuna.
 ```
 
 **Verificación y ajustes:** ejecuté cada operación sugerida sobre `residential_properties.parquet` y todas corren con las columnas indicadas. Contrasté los resultados con el README de la EV07 (Popular 39,0 % y Belén 12,9 % de la propiedad horizontal de la ciudad, avalúo mediano de 40,7 millones en vivienda sin propiedad horizontal frente a 58,0 millones en propiedad horizontal). Ajusté dos cosas: `estrato` tiene 3 valores nulos que hay que excluir en la subpregunta 4, y `avaluo_total` tiene valores extremos (máximo de 53.278 millones), así que el boxplot de la subpregunta 5 se hace con escala logarítmica. Los gráficos coinciden con la tabla de relación entre variables y gráficas de la EV08.
@@ -571,50 +597,16 @@ Y continúa así hasta completar toda la sección de análisis univariado.
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | Claude (Claude Sonnet 5.5) |
-| Técnica(s) de prompting | Rol implícito, contexto estructurado con delimitadores (###), contexto aportado por el usuario (sus observaciones de los gráficos), formato de salida, restricciones y autoverificación |
-| Objetivo del prompt | Obtener la interpretación en Markdown de cada resultado univariado usando solo los resultados reales |
-| Evidencia del resultado | 10 celdas «Interpretación de …» en `notebooks/analytical_report.ipynb` (después de las celdas 8 a 13 y 15 a 18), commit `7ace574` (`docs: add univariate interpretation`) |
+| Herramienta y versión | |
+| Técnica(s) de prompting | |
+| Objetivo del prompt | |
+| Evidencia del resultado | |
 
 ```text
-Gracias por las celdas del análisis univariado. Ya las ejecuté y estos son los resultados reales. Quiero que me ayudes a interpretarlos para escribir las celdas de Markdown del notebook.
 
-###
-Resumen de variables cuantitativas (df = 575.614 viviendas; df_lotes = 224.379 lotes):
-- por_des (df, %): media 38,11; mediana 25,87; desviación 39,16; mín 0; Q1 1,85; Q3 73; máx 100.
-- avaluo_total (df, pesos): media 104.354.778; mediana 53.072.000; desviación 224.778.897; mín 163.000; Q1 27.615.000; Q3 114.942.000; máx 53.277.908.000.
-- area_lote (df_lotes, m²): 224.337 observaciones (42 nulos); media 194,59; mediana 94; desviación 1.938,22; mín 1; Q1 60; Q3 148; máx 478.253.
-- area_construida (df_lotes, m²): media 304,20; mediana 160; desviación 1.444,72; mín 0 (1.543 lotes con 0); Q1 91; Q3 257; máx 92.168.
-- num_pisos (df_lotes): media 2,58; mediana 2; desviación 1,71; mín 0; Q1 2; Q3 3; máx 39.
-- viviendas_ph_lote (df_lotes): media 1,93; mediana 0; desviación 12,13; mín 0; Q1 0; Q3 2; máx 1.179.
-
-Frecuencias de variables cualitativas (df):
-- en_ph: True 432.859 (75,2 %); False 142.755 (24,8 %).
-- en_ph_grande: False 401.014 (69,7 %); True 174.600 (30,3 %).
-- estrato: 1 = 9,8 %; 2 = 25,7 %; 3 = 30,8 %; 4 = 15,5 %; 5 = 11,2 %; 6 = 7,0 %; 3 nulos.
-- comuna (las 3 con más viviendas): Belén 65.730 (11,4 %); Robledo 50.457 (8,8 %); El Poblado 49.835 (8,7 %). La que menos tiene: Guayabal 16.983 (3,0 %).
-
-Gráficos: usé escala logarítmica en avaluo_total, area_lote y area_construida, y en el eje Y de num_pisos y viviendas_ph_lote.
-###
-
-Necesito, para cada variable (las 6 cuantitativas y las 4 cualitativas), una interpretación de máximo 3 frases en lenguaje sencillo para un aprendiz principiante, que incluya:
-1. Qué indica el centro (media y mediana, o la categoría más frecuente) y si difieren entre sí.
-2. Qué indica la dispersión o la distribución.
-3. Qué indica la comparación entre media y mediana sobre la asimetría.
-Si algo no se puede concluir con estos datos, dilo en lugar de suponerlo.
-
-Restricciones: usa solo los números que te di, no agregues datos externos ni causas que no estén en los datos, y no respondas todavía la pregunta analítica. Entrega cada interpretación como una celda de Markdown con un encabezado con el nombre de la variable. Antes de entregar, revisa que cada cifra que cites aparezca en los datos que te di.
-
-Lo que yo veo en los gráficos:
-- avaluo_total (escala logarítmica): tiene forma de campana con el centro entre 10^7 y 10^8 pesos, y hay viviendas desde cerca de 10^5 hasta más de 10^10.
-- por_des: hay dos barras muy altas en los extremos, una de 0 a 5 % y otra de 95 a 100 %. En el medio hay menos viviendas, repartidas de forma irregular.
-- num_pisos (eje Y logarítmico): la mayoría de los lotes tiene entre 1 y 4 pisos, y hay muy pocos con más de 20 pisos. El máximo llega a 39.
-- viviendas_ph_lote (eje Y logarítmico): hay una barra altísima en 0 y una cola muy larga hacia la derecha, con algunos lotes de varios cientos de viviendas y uno de más de 1.000.
-- estrato: los estratos 2 y 3 son los más altos y el estrato 6 es el más bajo.
-- comuna: Belén es la barra más larga y Guayabal la más corta.
 ```
 
-**Verificación y ajustes:** Comparé cada cifra de las interpretaciones con las tablas de las celdas 7 y 14 y todas coinciden. Revisé además dos afirmaciones con el DataFrame: el 95 % de los lotes tiene entre 1 y 4 pisos y el 63 % de los lotes tiene 0 viviendas en propiedad horizontal, así que «la mayoría» y «más de la mitad» son correctos. Ajuste: en las celdas reemplacé el símbolo `$` por la palabra «pesos», porque Jupyter lo interpreta como fórmula matemática y deformaba el texto. Las interpretaciones no responden todavía la pregunta analítica, como se pidió.
+**Verificación y ajustes:**
 
 **Prompt 3:**
 
