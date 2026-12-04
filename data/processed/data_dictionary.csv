@@ -1,0 +1,26 @@
+variable,descripcion,tipo_pandas,tipo_variable_estadistica,unidad
+cod_comuna,Código numérico de 2 dígitos de la comuna donde está el predio,int8,cualitativa nominal,código (1 a 16)
+cod_barrio,Código numérico de 2 dígitos del barrio dentro de la comuna,int8,cualitativa nominal,código
+manzana,Código numérico de 3 dígitos de la manzana donde está el lote,int16,cualitativa nominal,código
+lote,Código numérico de 4 dígitos que identifica el lote (campo CedCat de la fuente),int16,cualitativa nominal,código
+cbml,"Identificador de 11 dígitos de comuna, barrio, manzana y lote",str,cualitativa nominal,código
+matricula,Número que identifica el predio,str,cualitativa nominal,identificador
+por_des,Porcentaje que ocupa el predio dentro de su lote (copropiedad),float64,cuantitativa continua,porcentaje (%)
+estrato,"Estrato socioeconómico del predio, de 1 a 6",Int8,cualitativa ordinal,nivel (1 a 6)
+urbanizacion,Nombre del predio o unidad (conjunto o edificio); vacío en la mayoría de los registros,string,cualitativa nominal,texto
+uso_predial,"Código de la destinación del inmueble; el 1 se tomó como vivienda (inferido, la tabla oficial de códigos no viene en la fuente)",int8,cualitativa nominal,código
+zona,Indicador de predio urbano (U) o rural (R),category,cualitativa nominal,categoría (U o R)
+comuna,Nombre de la comuna,string,cualitativa nominal,texto
+barrio,Nombre del barrio,string,cualitativa nominal,texto
+avaluo_total,Valor (avalúo) del predio,float64,cuantitativa continua,pesos colombianos (por confirmar)
+tipo_territorio,"Clase de territorio; en este dataset solo aparece ""comuna"". Columna creada en la limpieza",str,cualitativa nominal,categoría
+es_vivienda,Indica si el predio es vivienda (uso_predial = 1). Columna creada en la limpieza,bool,cualitativa nominal,verdadero o falso
+en_ph,Indica si la vivienda está en propiedad horizontal (por_des menor que 100). Columna creada en la limpieza,bool,cualitativa nominal,verdadero o falso
+viviendas_ph_lote,Número de viviendas en propiedad horizontal del lote (0 si el predio no está en propiedad horizontal),int64,cuantitativa discreta,viviendas
+en_ph_grande,Indica si la vivienda está en un lote con más de 20 viviendas en propiedad horizontal,bool,cualitativa nominal,verdadero o falso
+area_lote,Área total del lote,float64,cuantitativa continua,"m² (por confirmar, la fuente no indica la unidad)"
+area_construida,"Área total construida en el lote (CBML), no solo la del predio",float64,cuantitativa continua,"m² (por confirmar, la fuente no indica la unidad)"
+num_pisos,Cantidad de pisos de la construcción del lote,int16,cuantitativa discreta,pisos
+zona_geo,Código de la zona geoeconómica del lote; el significado de sus dígitos por confirmar,string,cualitativa nominal,código
+pisos_incoherentes,Marca los lotes con área construida y número de pisos contradictorios. Columna creada en la limpieza,bool,cualitativa nominal,verdadero o falso
+num_pisos_valido,Pisos del lote sin los casos incoherentes (vacío en ellos). Es decimal solo porque tiene nulos,float64,cuantitativa discreta,pisos
