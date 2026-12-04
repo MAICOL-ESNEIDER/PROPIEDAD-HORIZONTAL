@@ -4,6 +4,9 @@ Proyecto individual de ciencia de datos del programa Tecnólogo en Análisis y D
 
 **Autor:** Maicol Esneider Posada Callejas · **Instructor:** Carlos Navia
 
+# 🎥 Video de sustentación
+# 👉 Enlace: https://youtu.be/o2yyWuUmXGw 
+
 ## Descripción
 
 El proyecto analiza la información catastral abierta de Medellín para saber dónde se concentran las viviendas en propiedad horizontal (conjuntos residenciales y edificios de apartamentos) y qué proporción representan en cada comuna.
