@@ -12,6 +12,7 @@ El proyecto analiza la información catastral abierta de Medellín para saber d�
 |---|---|---|---|
 | Diagnóstico de calidad de los datos | EV05 | `notebooks/data_quality.ipynb` | `reports/data_quality.md` |
 | Limpieza, análisis y estructuración | EV07 | `notebooks/data_preparation.ipynb` | Este README (sección *Transformaciones realizadas*) |
+| Análisis univariado y bivariado, figuras y recomendaciones | EV09 | `notebooks/analytical_report.ipynb` | `reports/analytical_report.md` y `reports/analytical_report.pdf` |
 
 ## Propósito
 
@@ -41,6 +42,7 @@ PROPIEDAD-HORIZONTAL/
 ├── README.md
 ├── .gitignore
 ├── requirements.txt
+├── prompts.md                            # Bitácora de prompts y reflexión sobre el uso de la IA
 ├── data/
 │   ├── raw/                              # CSV originales (ignorados por Git) y diccionarios JSON
 │   └── processed/                        # Datasets limpios y estructurados
@@ -52,12 +54,17 @@ PROPIEDAD-HORIZONTAL/
 │       ├── residential_properties.parquet
 │       ├── horizontal_property_lots.csv
 │       ├── comuna_summary.csv
-│       └── territory_summary.csv
+│       ├── territory_summary.csv
+│       └── data_dictionary.csv           # Diccionario de datos del dataset de viviendas
 ├── notebooks/
 │   ├── data_quality.ipynb                # Diagnóstico de calidad (EV05)
-│   └── data_preparation.ipynb            # Limpieza, análisis y estructuración (EV07)
+│   ├── data_preparation.ipynb            # Limpieza, análisis y estructuración (EV07)
+│   └── analytical_report.ipynb           # Análisis univariado y bivariado y exportación de figuras (EV09)
 └── reports/
-    └── data_quality.md                   # Informe del diagnóstico de calidad
+    ├── data_quality.md                   # Informe del diagnóstico de calidad
+    ├── analytical_report.md              # Informe analítico (fuente)
+    ├── analytical_report.pdf             # Informe analítico en PDF
+    └── figures/                          # Figuras del informe (PNG)
 ```
 
 ## Transformaciones realizadas
@@ -101,12 +108,19 @@ Cada dataset se limpia con un pipeline de funciones encadenadas con `pipe()`. Ca
 | `comuna_summary.csv` | Indicadores por comuna (dataset final para responder la pregunta) |
 | `territory_summary.csv` | Viviendas y propiedad horizontal de las 16 comunas y los 5 corregimientos |
 
-### Resultados principales
+## Resultados principales
 
-- El 75,2 % de las viviendas de las 16 comunas está en propiedad horizontal.
-- Belén, El Poblado, Robledo, Laureles y Buenos Aires reúnen el 49,5 % de las viviendas en propiedad horizontal de la ciudad.
-- La proporción va del 39,0 % en Popular al 97,1 % en El Poblado.
-- El Poblado, Belén, Robledo, La Candelaria y Laureles concentran el 71,6 % de las viviendas en conjuntos y edificios grandes (más de 20 viviendas).
+El informe completo está en [`reports/analytical_report.pdf`](reports/analytical_report.pdf) (fuente en [`reports/analytical_report.md`](reports/analytical_report.md)).
+
+- El 75,2 % de las viviendas de las 16 comunas (432.859 de 575.614) está en propiedad horizontal.
+- La proporción por comuna va del 39,0 % en Popular al 97,1 % en El Poblado.
+- Belén (12,9 %) y El Poblado (11,2 %) son las comunas que más aportan al total de viviendas en propiedad horizontal de la ciudad.
+- Los conjuntos y edificios grandes (más de 20 viviendas) son el 30,3 % de las viviendas y se concentran en El Poblado (85,2 %), La Candelaria (57,3 %), Belén (46,2 %) y Robledo (40,9 %).
+- El Poblado es la única comuna entre las cuatro primeras en porcentaje de propiedad horizontal, en número de viviendas y en conjuntos grandes.
+
+![Porcentaje de viviendas en propiedad horizontal por comuna](reports/figures/fig02_ph_share_by_comuna_bar.png)
+
+![Porcentaje de viviendas en conjuntos o edificios grandes por comuna](reports/figures/fig04_large_ph_share_by_comuna_bar.png)
 
 ## Instrucciones de ejecución
 
@@ -123,7 +137,7 @@ Requisitos: Python 3.11 o superior y Git.
    .\.venv\Scripts\Activate.ps1        # Windows PowerShell
    source .venv/bin/activate          # macOS y Linux
    ```
-3. Instalar las dependencias (pandas, pyarrow para los archivos Parquet y JupyterLab):
+3. Instalar las dependencias (pandas, pyarrow para los archivos Parquet, matplotlib y seaborn para los gráficos, y JupyterLab):
    ```
    python -m pip install -r requirements.txt
    ```
@@ -135,9 +149,15 @@ Requisitos: Python 3.11 o superior y Git.
 6. Ejecutar los notebooks de la carpeta `notebooks/` con *Run → Run All Cells*:
    - `data_quality.ipynb`: diagnóstico de calidad.
    - `data_preparation.ipynb`: limpieza, análisis y estructuración. Al terminar, los datasets procesados quedan en `data/processed/`.
+   - `analytical_report.ipynb`: análisis univariado y bivariado. Necesita los datasets procesados del paso anterior, o los que ya vienen en `data/processed/`, y al terminar guarda las figuras en `reports/figures/`.
+
+## Uso de inteligencia artificial
+
+Los prompts usados, las técnicas aplicadas y la reflexión sobre el uso de la IA están registrados en [`prompts.md`](prompts.md).
 
 ## Limitaciones
 
 - Los datos de MEData son de 2021.
 - El código de vivienda (`uso_predial = 1`) es una inferencia basada en los datos, no una tabla oficial de Catastro.
 - La propiedad horizontal se estima con el porcentaje de copropiedad, porque los datos no la marcan directamente.
+- No hay datos de otros años ni de cuáles conjuntos tienen administración, así que el análisis describe 2021 y no mide el mercado de Domux.
