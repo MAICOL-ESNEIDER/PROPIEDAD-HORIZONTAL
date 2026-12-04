@@ -1591,10 +1591,9 @@ Antes de entregar, revisa que cada cifra citada aparezca en los resultados y que
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | Por completar |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
 | Técnica(s) de prompting | Rol, contexto estructurado, formato de salida, restricciones |
 | Objetivo del prompt | Redactar el informe analítico en Markdown con las secciones indicadas, usando solo cifras del notebook y referencias en APA 7.ª edición |
-| Evidencia del resultado | Por completar |
 
 ```text
 Actúa como un analista de datos senior que guía a un aprendiz principiante.
@@ -1616,22 +1615,17 @@ Explica cada sigla la primera vez que aparezca.
 Formato de salida: un archivo Markdown, con cada figura numerada y con una frase que diga qué muestra.
 ```
 
-**Verificación y ajustes:** Por completar.
-
 **Prompt 2 — verificación:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | Por completar |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
 | Técnica(s) de prompting | Autoverificación |
 | Objetivo del prompt | Verificar el informe contra el notebook (tabla de cifras) y comprobar que las referencias APA existen |
-| Evidencia del resultado | Por completar |
 
 ```text
 Revisa el informe analítico que acabas de escribir contra el notebook. Haz una tabla con cada cifra del informe, la celda del notebook de donde sale y si coincide. Después verifica que cada referencia APA 7 existe de verdad (autor, año, título y enlace) y dime cuáles no pudiste comprobar. Si encuentras errores, corrígelos y dime qué cambió.
 ```
-
-**Verificación y ajustes:** Por completar.
 
 ---
 
@@ -1643,10 +1637,9 @@ Revisa el informe analítico que acabas de escribir contra el notebook. Haz una 
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | Por completar |
+| Herramienta y versión | Claude (Claude Sonnet 5.5)|
 | Técnica(s) de prompting | Rol, contexto estructurado, restricciones |
 | Objetivo del prompt | Actualizar el README.md y revisar que requirements.txt y .gitignore estén correctos |
-| Evidencia del resultado | Por completar |
 
 ```text
 Actúa como un ingeniero de datos que revisa el repositorio de un aprendiz.
@@ -1658,22 +1651,19 @@ Tarea: actualiza el README.md con la descripción del proyecto, los resultados p
 Restricciones: no agregues nada que el repositorio no tenga. Explica cada sigla la primera vez que aparezca.
 ```
 
-**Verificación y ajustes:** Por completar.
 
 **Prompt 2 — Git:**
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | Por completar |
+| Herramienta y versión | Claude (Claude Sonnet 5.5)|
 | Técnica(s) de prompting | Cadena de pensamiento (paso a paso), restricciones |
 | Objetivo del prompt | Obtener los comandos de Git, paso a paso, para la rama feature/analytical-report, los commits, las fusiones a develop y main y la etiqueta v1.0.0 |
-| Evidencia del resultado | Por completar |
 
 ```text
 Explícname paso a paso, con los comandos exactos, cómo hacer lo siguiente en Git: trabajar en la rama feature/analytical-report con commits con estos mensajes: feat: add univariate analysis, docs: add univariate interpretation, feat: add bivariate and segment analysis, docs: add bivariate interpretation, feat: export report figures, docs: add analytical report, docs: update README with results and run instructions, docs: complete prompt log and AI reflection. Luego fusionar la rama en develop y después en main, y crear y subir la etiqueta v1.0.0. Explica qué hace cada comando. No agregues líneas de coautor en los commits.
 ```
 
-**Verificación y ajustes:** Por completar.
 
 ---
 
@@ -1685,10 +1675,10 @@ Explícname paso a paso, con los comandos exactos, cómo hacer lo siguiente en G
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | Por completar |
+| Herramienta y versión | Claude (Claude Sonnet 5.5) |
 | Técnica(s) de prompting | Rol, generación de alternativas, formato de salida |
 | Objetivo del prompt | Preparar la sustentación: estructura con tiempos, las 3 figuras más importantes y 10 preguntas con respuesta modelo |
-| Evidencia del resultado | Por completar |
+
 
 ```text
 Actúa como el instructor de un curso de ciencia de datos que evalúa una sustentación de 8 a 10 minutos.
@@ -1706,7 +1696,6 @@ Hazme 10 preguntas que podría hacer el instructor, con una respuesta modelo cor
 Formato de salida: una lista numerada. Explica cada término técnico que uses.
 ```
 
-**Verificación y ajustes:** Por completar.
 
 ---
 
@@ -1714,7 +1703,6 @@ Formato de salida: una lista numerada. Explica cada término técnico que uses.
 
 
 **no se presento ningun error durante la elavoracion.**
-
 
 
 ---
